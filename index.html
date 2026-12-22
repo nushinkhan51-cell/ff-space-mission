@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&amp;F Space Rocket &amp; Moon Mission Control — made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #02050c;
+      --bg-mid: #091226;
+      --card: rgba(12, 22, 44, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --sky: #38bdf8;
+      --gold: #facc15;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(249, 115, 22, 0.16), transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(2, 5, 12, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.06rem;
+      letter-spacing: 0.04em;
+    }
+    .pill-gold {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #1c1917;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.6rem;
+    }
+    .hero-head {
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit {
+      display: inline-block;
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.22rem;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      margin-bottom: 0.3rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #050b18;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .dest-card {
+      padding: 0.72rem 0.65rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(5, 11, 24, 0.85);
+      cursor: pointer;
+    }
+    .dest-card.selected {
+      border: 2px solid var(--gold);
+      background: rgba(250, 204, 21, 0.14);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .btn-pair {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 0.6rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-launch {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #1c1917;
+      box-shadow: 0 10px 26px rgba(249, 115, 22, 0.35);
+    }
+    .btn-abort {
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(244, 63, 94, 0.5) !important;
+      color: #fecdd3;
+    }
+    .btn-dark {
+      background: #16233b;
+      color: #e2e8f0;
+      border: 1px solid var(--border) !important;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.78rem;
+    }
+    /* Space Launch Viewport */
+    .space-stage {
+      height: 320px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 20%, #ffffff 1px, transparent 1px),
+        radial-gradient(circle at 75% 32%, #ffffff 1.5px, transparent 1.5px),
+        radial-gradient(circle at 42% 65%, #ffffff 1px, transparent 1px),
+        radial-gradient(circle at 86% 74%, #fde68a 1.5px, transparent 1.5px),
+        radial-gradient(circle at 14% 82%, #7dd3fc 1px, transparent 1px),
+        linear-gradient(180deg, #010308 0%, #07132c 72%, #0c2347 100%);
+      background-size: 160px 160px, 210px 210px, 130px 130px, 240px 240px, 190px 190px, 100% 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      z-index: 5;
+    }
+    .hud-pill {
+      background: rgba(2, 5, 12, 0.86);
+      border: 1px solid var(--border);
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      color: #e0f2fe;
+    }
+    .target-orb {
+      position: absolute;
+      top: 44px;
+      right: 26px;
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.45));
+    }
+    .countdown-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.7);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .launchpad {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border-top: 2px solid #475569;
+    }
+    .rocket-wrap {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: bottom 0.35s linear, left 0.35s linear, transform 0.35s linear;
+      z-index: 4;
+    }
+    .rocket-body {
+      font-size: 3rem;
+      line-height: 1;
+      transform: rotate(-45deg);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+    }
+    .flame {
+      font-size: 1.5rem;
+      margin-top: -6px;
+      display: none;
+      animation: flicker 0.12s infinite alternate;
+    }
+    .flame.on { display: block; }
+    @keyframes flicker {
+      from { transform: scale(0.9); opacity: 0.85; }
+      to { transform: scale(1.2); opacity: 1; }
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .tel-box {
+      background: rgba(5, 11, 24, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 11px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+    .tel-val {
+      display: block;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--gold);
+    }
+    .tel-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .log-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .log-row {
+      background: rgba(5, 11, 24, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 11px;
+      padding: 0.68rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span>&#128640; F&amp;F SPACE AGENCY</span>
+      <span class="pill-gold">Mission Control</span>
+    </div>
+    <span style="font-size:0.8rem;color:#7dd3fc;font-weight:800;">DHAKA SPACEPORT &bull; PAD 01</span>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero-head">
+      <h1>F&amp;F Space Rocket &amp; Moon Mission Control</h1>
+      <div><span class="credit">made by Farshid,F&amp;F</span></div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Rocket Configurator -->
+      <section class="panel" aria-label="Configure Rocket Mission">
+        <h2>1. Build &amp; Name Your Rocket</h2>
+
+        <div class="two-col">
+          <div>
+            <label for="rocket-name">Rocket Name</label>
+            <input id="rocket-name" type="text" value="F&F Bengal Falcon-9" placeholder="Name your rocket..." />
+          </div>
+          <div>
+            <label for="commander-name">Mission Commander</label>
+            <input id="commander-name" type="text" value="Commander Farshid" placeholder="Your name..." />
+          </div>
+        </div>
+
+        <div>
+          <label>2. Choose Space Destination</label>
+          <div id="dest-grid" class="dest-grid"></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="booster-select">Booster Stage</label>
+            <select id="booster-select">
+              <option value="Heavy Falcon Tri-Core">Heavy Falcon Tri-Core</option>
+              <option value="Saturn Super Heavy">Saturn Super Heavy</option>
+              <option value="Quantum Ion Thruster">Quantum Ion Thruster</option>
+            </select>
+          </div>
+          <div>
+            <label for="payload-select">Payload Cargo</label>
+            <select id="payload-select">
+              <option value="Lunar Rover & BD Flag">Lunar Rover &amp; BD Flag</option>
+              <option value="Bangabandhu Space Lab">Bangabandhu Space Lab</option>
+              <option value="Orbital Solar Satellite">Orbital Solar Satellite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-pair">
+          <button id="launch-btn" class="btn btn-launch" type="button">&#128640; Start Launch Countdown</button>
+          <button id="abort-btn" class="btn btn-abort" type="button">Reset Pad</button>
+        </div>
+      </section>
+
+      <!-- Live Telemetry & Space Viewport -->
+      <section class="panel" aria-label="Live Launch Pad and Telemetry">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Live Launch Pad &amp; Telemetry</h2>
+          <span id="mission-badge" style="font-size:0.82rem;font-weight:800;color:#facc15;">Pad Ready</span>
+        </div>
+
+        <div class="space-stage">
+          <div class="hud-top">
+            <span id="hud-rocket" class="hud-pill">F&amp;F Bengal Falcon-9</span>
+            <span id="hud-dest" class="hud-pill">Target: Moon Base Alpha</span>
+          </div>
+          <div id="target-orb" class="target-orb">&#127765;</div>
+          <div id="countdown-text" class="countdown-banner"></div>
+
+          <div id="rocket-wrap" class="rocket-wrap">
+            <div class="rocket-body">&#128640;</div>
+            <div id="flame" class="flame">&#128293;</div>
+          </div>
+          <div class="launchpad"></div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tel-box">
+            <span id="tel-alt" class="tel-val">0 km</span>
+            <span class="tel-lbl">Altitude</span>
+          </div>
+          <div class="tel-box">
+            <span id="tel-spd" class="tel-val">0 km/h</span>
+            <span class="tel-lbl">Velocity</span>
+          </div>
+          <div class="tel-box">
+            <span id="tel-fuel" class="tel-val">100%</span>
+            <span class="tel-lbl">Propellant</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong style="font-size:0.94rem;color:#7dd3fc;">Completed Space Missions</strong>
+            <button id="clear-logs" class="btn btn-dark" type="button">Clear</button>
+          </div>
+          <div id="log-list" class="log-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    F&amp;F Space Rocket &amp; Moon Mission Control &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <script>
+    const LOG_KEY = "ff_space_missions_v1";
+
+    const destinations = [
+      { id: "moon", name: "Moon Base Alpha", orb: "🌕", distKm: 384400, maxSpeed: 39800 },
+      { id: "iss", name: "Orbital Space Station", orb: "🛰️", distKm: 408, maxSpeed: 27600 },
+      { id: "mars", name: "Mars Red Colony", orb: "🪐", distKm: 54600000, maxSpeed: 58000 },
+      { id: "titan", name: "Saturn Ring Probe", orb: "💫", distKm: 1200000000, maxSpeed: 74000 }
+    ];
+
+    let selectedDest = "moon";
+    let launchTimers = [];
+    let audioCtx = null;
+
+    function playTone(freq, dur = 0.14, type = "sine") {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+
+    function renderDestinations() {
+      const grid = document.getElementById("dest-grid");
+      grid.innerHTML = "";
+      destinations.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "dest-card" + (d.id === selectedDest ? " selected" : "");
+        card.innerHTML = `
+          <div style="font-size:1.35rem;">${d.orb} <strong style="font-size:0.88rem;">${d.name}</strong></div>
+          <div style="font-size:0.74rem;color:#94a3b8;margin-top:0.2rem;">Dist: ${d.distKm.toLocaleString()} km</div>
+        `;
+        card.onclick = () => {
+          selectedDest = d.id;
+          document.getElementById("target-orb").textContent = d.orb;
+          document.getElementById("hud-dest").textContent = `Target: ${d.name}`;
+          renderDestinations();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function resetPad() {
+      launchTimers.forEach((id) => clearTimeout(id));
+      launchTimers = [];
+      const rocket = document.getElementById("rocket-wrap");
+      rocket.style.bottom = "24px";
+      rocket.style.left = "50%";
+      rocket.style.transform = "translateX(-50%) scale(1)";
+      document.getElementById("flame").classList.remove("on");
+      document.getElementById("countdown-text").textContent = "";
+      document.getElementById("mission-badge").textContent = "Pad Ready";
+      document.getElementById("tel-alt").textContent = "0 km";
+      document.getElementById("tel-spd").textContent = "0 km/h";
+      document.getElementById("tel-fuel").textContent = "100%";
+    }
+
+    function loadMissions() {
+      try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch (e) { return []; }
+    }
+
+    function saveMission(rec) {
+      try {
+        const list = loadMissions();
+        list.unshift(rec);
+        localStorage.setItem(LOG_KEY, JSON.stringify(list.slice(0, 8)));
+      } catch (e) {}
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("log-list");
+      const list = loadMissions();
+      if (!list.length) {
+        box.innerHTML = '<div class="log-row"><span style="color:#94a3b8;">No launches logged yet — press Start Launch Countdown!</span></div>';
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = "log-row";
+        row.innerHTML = `
+          <div>
+            <strong>${m.rocket}</strong> &rarr; ${m.dest}
+            <div style="font-size:0.76rem;color:#94a3b8;">Commander: ${m.cmd} &bull; ${m.payload}</div>
+          </div>
+          <span style="color:#6ee7b7;font-weight:900;">LANDED</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("rocket-name").addEventListener("input", (e) => {
+      document.getElementById("hud-rocket").textContent = e.target.value.trim() || "F&F Rocket";
+    });
+
+    document.getElementById("abort-btn").onclick = resetPad;
+
+    document.getElementById("launch-btn").onclick = () => {
+      resetPad();
+      const rocketName = document.getElementById("rocket-name").value.trim() || "F&F Bengal Falcon-9";
+      const cmd = document.getElementById("commander-name").value.trim() || "Commander Farshid";
+      const payload = document.getElementById("payload-select").value;
+      const destObj = destinations.find((d) => d.id === selectedDest) || destinations[0];
+
+      document.getElementById("hud-rocket").textContent = rocketName;
+      document.getElementById("mission-badge").textContent = "Countdown Active";
+
+      const cdEl = document.getElementById("countdown-text");
+      const steps = ["T-5", "T-4", "T-3", "T-2", "T-1", "LIFTOFF!"];
+
+      steps.forEach((label, idx) => {
+        launchTimers.push(setTimeout(() => {
+          cdEl.textContent = label;
+          playTone(idx < 5 ? 640 : 220, idx < 5 ? 0.12 : 0.45, idx < 5 ? "sine" : "sawtooth");
+          if (idx === 5) {
+            document.getElementById("flame").classList.add("on");
+            document.getElementById("mission-badge").textContent = "Main Engine Ignition";
+          }
+        }, idx * 750));
+      });
+
+      // Ascent phases after liftoff
+      const ascentStart = steps.length * 750;
+      for (let step = 1; step <= 8; step++) {
+        launchTimers.push(setTimeout(() => {
+          cdEl.textContent = "";
+          const pct = step / 8;
+          const rocket = document.getElementById("rocket-wrap");
+          rocket.style.bottom = `${24 + pct * 195}px`;
+          rocket.style.left = `${50 + pct * 31}%`;
+          rocket.style.transform = `translateX(-50%) scale(${1 - pct * 0.48})`;
+
+          const alt = Math.round(destObj.distKm * pct);
+          const spd = Math.round(destObj.maxSpeed * Math.min(1, pct * 1.25));
+          const fuel = Math.max(12, Math.round(100 - pct * 82));
+
+          document.getElementById("tel-alt").textContent = `${alt.toLocaleString()} km`;
+          document.getElementById("tel-spd").textContent = `${spd.toLocaleString()} km/h`;
+          document.getElementById("tel-fuel").textContent = `${fuel}%`;
+
+          if (step === 4) {
+            document.getElementById("mission-badge").textContent = "Max-Q • Leaving Atmosphere";
+          }
+          if (step === 8) {
+            document.getElementById("flame").classList.remove("on");
+            document.getElementById("mission-badge").textContent = `Touchdown at ${destObj.name}!`;
+            cdEl.textContent = "MISSION SUCCESS!";
+            playTone(880, 0.25, "triangle");
+            saveMission({ rocket: rocketName, dest: destObj.name, cmd, payload });
+          }
+        }, ascentStart + step * 450));
+      }
+    };
+
+    document.getElementById("clear-logs").onclick = () => {
+      try { localStorage.removeItem(LOG_KEY); } catch (e) {}
+      renderLogs();
+    };
+
+    renderDestinations();
+    renderLogs();
+  </script>
+</body>
+</html>
